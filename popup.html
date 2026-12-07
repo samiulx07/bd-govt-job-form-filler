@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BD Govt Job Form Filler</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="popup-body">
+    <div class="popup-container">
+      <div class="popup-header">
+        <div class="brand">
+          <img src="icons/icon32.png" alt="Logo" />
+          <div>
+            <h1 class="brand-title" style="font-size: 13px">BD Govt Job Form Filler</h1>
+            <div class="muted" style="font-size: 11px">For Teletalk job circulars only</div>
+          </div>
+        </div>
+        <div class="row">
+          <button id="openSidePanelBtn" class="btn btn-sm" title="Open Side Panel">Side Panel</button>
+          <button id="openManagerBtn" class="btn btn-sm" title="Open Full Profile Manager">Manager</button>
+        </div>
+      </div>
+
+      <div class="card col">
+        <div class="row-between">
+          <label for="profileSelect" class="field-label" style="margin-bottom: 0">Active Profile</label>
+          <button id="toggleNewProfileBtn" class="btn btn-sm">+ New</button>
+        </div>
+        <select id="profileSelect" class="select"></select>
+        <div id="profileMeta" class="muted"></div>
+
+        <div id="newProfileBox" class="inline-form hidden">
+          <input
+            id="newProfileNameInput"
+            type="text"
+            class="input"
+            placeholder="e.g. user-2"
+            autocomplete="off"
+          />
+          <button id="createProfileBtn" class="btn btn-primary btn-sm">Add</button>
+          <button id="cancelNewProfileBtn" class="btn btn-sm">Cancel</button>
+        </div>
+      </div>
+
+      <button id="fillBtn" class="btn btn-primary btn-lg popup-fill-btn">
+        Fill Form Now
+      </button>
+
+      <div class="popup-actions-grid">
+        <button id="capturePageBtn" class="btn" title="Save currently filled page inputs into this profile">
+          Capture Page
+        </button>
+        <button id="editProfileBtn" class="btn" title="Edit fields for the selected profile">
+          Edit Profile
+        </button>
+      </div>
+
+      <div class="card col">
+        <div class="row-between">
+          <span class="field-label" style="margin-bottom: 0">Import / Export</span>
+          <span class="muted">JSON</span>
+        </div>
+        <div class="popup-actions-grid">
+          <button id="exportSelectedBtn" class="btn btn-sm">Export Profile</button>
+          <button id="exportAllBtn" class="btn btn-sm">Export All</button>
+          <button id="importFileTabBtn" class="btn btn-sm">Import File...</button>
+          <button id="togglePasteImportBtn" class="btn btn-sm">Paste JSON</button>
+        </div>
+        <div id="pasteImportBox" class="col hidden" style="margin-top: 6px">
+          <textarea
+            id="pasteImportText"
+            class="textarea"
+            placeholder='Paste exported JSON here (e.g. { "profiles": [...] })'
+          ></textarea>
+          <div class="row-between">
+            <select id="pasteImportMode" class="select" style="width: auto">
+              <option value="merge">Merge by name</option>
+              <option value="copy">Add as copies</option>
+              <option value="replace">Replace all</option>
+            </select>
+            <div class="row">
+              <button id="applyPasteImportBtn" class="btn btn-primary btn-sm">Import</button>
+              <button id="cancelPasteImportBtn" class="btn btn-sm">Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="statusBox" class="status-box hidden"></div>
+      <ul id="fillDetailsList" class="details-list hidden"></ul>
+    </div>
+
+    <script src="src/standard-fields.js"></script>
+    <script src="src/profile-store.js"></script>
+    <script src="src/tab-bridge.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

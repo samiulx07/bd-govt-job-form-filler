@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile Manager — BD Govt Job Form Filler</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="manager-shell">
+      <header class="topbar">
+        <div class="brand">
+          <img src="icons/icon32.png" alt="Logo" />
+          <div>
+            <h1 class="brand-title">BD Govt Job Form Filler</h1>
+            <div class="muted">
+              Made for Teletalk job circulars only &bull; <span id="saveIndicator">All changes saved</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <select id="targetTabSelect" class="select target-tab-select" title="Target browser tab to fill or scan"></select>
+          <button id="refreshTabsBtn" class="btn btn-sm" title="Refresh open web tabs">Refresh</button>
+          <button id="topCaptureBtn" class="btn btn-sm" title="Capture entered values from target page into profile">
+            Capture Page
+          </button>
+          <button id="topFillBtn" class="btn btn-primary" title="Fill target page using active profile">
+            Fill Form
+          </button>
+        </div>
+      </header>
+
+      <main class="manager-main">
+        <!-- Left Sidebar (wide screen) -->
+        <aside class="sidebar">
+          <div class="card col">
+            <div class="row-between">
+              <strong>Profiles</strong>
+              <button id="sidebarNewBtn" class="btn btn-primary btn-sm">+ New</button>
+            </div>
+            <div id="sidebarNewBox" class="col hidden">
+              <input id="sidebarNewInput" type="text" class="input" placeholder="e.g. user-2" />
+              <div class="row">
+                <button id="sidebarNewConfirmBtn" class="btn btn-primary btn-sm">Create</button>
+                <button id="sidebarNewCancelBtn" class="btn btn-sm">Cancel</button>
+              </div>
+            </div>
+            <div id="profileList" class="profile-list"></div>
+          </div>
+
+          <div class="card col">
+            <strong>Quick Actions</strong>
+            <button id="sidebarDuplicateBtn" class="btn btn-sm">Duplicate Selected</button>
+            <button id="sidebarExportOneBtn" class="btn btn-sm">Export Selected (.json)</button>
+            <button id="sidebarExportAllBtn" class="btn btn-sm">Export All (.json)</button>
+          </div>
+        </aside>
+
+        <!-- Main Editor Pane -->
+        <section class="editor-pane">
+          <!-- Compact Profile Bar (Side Panel / narrow view) -->
+          <div class="card compact-profile-bar">
+            <div class="row">
+              <select id="compactProfileSelect" class="select"></select>
+              <button id="compactNewBtn" class="btn btn-primary btn-sm">+ New</button>
+            </div>
+            <div id="compactNewBox" class="row hidden">
+              <input id="compactNewInput" type="text" class="input" placeholder="e.g. user-2" />
+              <button id="compactNewConfirmBtn" class="btn btn-primary btn-sm">Add</button>
+              <button id="compactNewCancelBtn" class="btn btn-sm">Cancel</button>
+            </div>
+          </div>
+
+          <div id="globalStatus" class="status-box hidden"></div>
+
+          <!-- Profile Header Card -->
+          <div id="profileHeaderCard" class="card col">
+            <div class="row-between" style="flex-wrap: wrap">
+              <div class="row" style="flex: 1; min-width: 220px">
+                <input id="profileNameInput" type="text" class="input" style="font-weight: 700; max-width: 240px" />
+                <button id="renameProfileBtn" class="btn btn-sm">Save Name</button>
+                <span id="profileSummaryBadge" class="badge badge-primary">0 filled</span>
+              </div>
+              <div class="row">
+                <button id="saveNowBtn" class="btn btn-success btn-sm">Save Profile</button>
+                <button id="duplicateBtn" class="btn btn-sm">Duplicate</button>
+                <button id="deleteBtn" class="btn btn-danger btn-sm">Delete</button>
+              </div>
+            </div>
+
+            <div id="deleteConfirmBox" class="status-box error row-between hidden">
+              <span id="deleteConfirmText">Delete this profile permanently?</span>
+              <div class="row">
+                <button id="confirmDeleteBtn" class="btn btn-danger btn-sm">Yes, Delete</button>
+                <button id="cancelDeleteBtn" class="btn btn-sm">Cancel</button>
+              </div>
+            </div>
+
+            <div>
+              <input
+                id="profileNotesInput"
+                type="text"
+                class="input"
+                placeholder="Optional notes (e.g. Govt job profile for Rafi)"
+              />
+            </div>
+          </div>
+
+          <!-- Navigation Tabs -->
+          <div class="tabs">
+            <button class="tab-btn active" data-tab="standard">Standard Fields</button>
+            <button class="tab-btn" data-tab="custom">Custom &amp; Page Scanner</button>
+            <button class="tab-btn" data-tab="import-export">Import / Export JSON</button>
+          </div>
+
+          <!-- TAB 1: Standard Fields -->
+          <div id="tab-standard" class="col">
+            <div class="card row-between" style="flex-wrap: wrap">
+              <input
+                id="fieldSearchInput"
+                type="search"
+                class="input"
+                style="max-width: 280px"
+                placeholder="Search fields (e.g. father, ssc, district)..."
+              />
+              <div class="row">
+                <button id="expandAllBtn" class="btn btn-sm">Expand All</button>
+                <button id="collapseAllBtn" class="btn btn-sm">Collapse All</button>
+              </div>
+            </div>
+            <div id="standardSectionsContainer" class="col"></div>
+          </div>
+
+          <!-- TAB 2: Custom & Page Scanner -->
+          <div id="tab-custom" class="col hidden">
+            <div class="card col">
+              <div class="row-between" style="flex-wrap: wrap">
+                <div>
+                  <strong>Page Form Scanner</strong>
+                  <div class="muted">
+                    Scan a Teletalk job application form tab to capture fields, dropdown options, or entered values.
+                  </div>
+                </div>
+                <div class="row">
+                  <button id="scanPageBtn" class="btn btn-primary btn-sm">Scan Target Page</button>
+                  <button id="captureValuesBtn" class="btn btn-sm">Capture Filled Values</button>
+                </div>
+              </div>
+              <div id="scannedFieldsContainer" class="col hidden"></div>
+            </div>
+
+            <div class="card col">
+              <div class="row-between" style="flex-wrap: wrap">
+                <div>
+                  <strong>Custom / Captured Field Overrides</strong>
+                  <div class="muted">
+                    Exact field mappings (`id`, `name`, CSS selector, or label). Custom fields take priority over Standard Fields.
+                  </div>
+                </div>
+                <div class="row">
+                  <button id="clearCustomFieldsBtn" class="btn btn-danger btn-sm">Clear All Custom</button>
+                  <button id="addCustomFieldBtn" class="btn btn-sm">+ Add Custom Field</button>
+                </div>
+              </div>
+              <div id="customFieldsContainer" class="col"></div>
+            </div>
+          </div>
+
+          <!-- TAB 3: Import / Export -->
+          <div id="tab-import-export" class="col hidden">
+            <div class="card col">
+              <strong>Export Profiles (JSON)</strong>
+              <div class="muted">
+                Back up profiles (`user-1`, `user-2`, etc.) or share them across devices.
+              </div>
+              <div class="row" style="flex-wrap: wrap">
+                <button id="exportActiveBtn" class="btn btn-primary btn-sm">Download Selected Profile</button>
+                <button id="exportAllBtn" class="btn btn-sm">Download All Profiles</button>
+                <button id="copyExportJsonBtn" class="btn btn-sm">Copy All JSON</button>
+              </div>
+              <textarea id="exportPreviewText" class="textarea" readonly style="font-family: monospace; font-size: 12px"></textarea>
+            </div>
+
+            <div class="card col">
+              <strong>Import Profiles (JSON)</strong>
+              <div class="muted">
+                Select an exported `.json` file or paste JSON below.
+              </div>
+              <div>
+                <label for="importFileInput" class="field-label">Upload JSON File</label>
+                <input id="importFileInput" type="file" accept=".json,application/json" />
+              </div>
+              <div>
+                <label for="importJsonText" class="field-label">Or Paste JSON</label>
+                <textarea
+                  id="importJsonText"
+                  class="textarea"
+                  placeholder='{ "profiles": [ { "name": "user-1", ... } ] }'
+                  style="font-family: monospace; font-size: 12px"
+                ></textarea>
+              </div>
+              <div class="row-between" style="flex-wrap: wrap">
+                <div class="row">
+                  <label for="importModeSelect" class="field-label" style="margin: 0">Import mode:</label>
+                  <select id="importModeSelect" class="select" style="width: auto">
+                    <option value="merge">Merge by name (update existing, add new)</option>
+                    <option value="copy">Add as new copies (keep existing)</option>
+                    <option value="replace">Replace all existing profiles</option>
+                  </select>
+                </div>
+                <button id="applyImportBtn" class="btn btn-primary">Import Profiles</button>
+              </div>
+              <div id="importPreviewBox" class="status-box hidden"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="src/standard-fields.js"></script>
+    <script src="src/profile-store.js"></script>
+    <script src="src/tab-bridge.js"></script>
+    <script src="manager.js"></script>
+  </body>
+</html>

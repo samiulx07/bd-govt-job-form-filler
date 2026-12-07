@@ -1,0 +1,19 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Logs / Temp
+*.log
+npm-debug.log*
+node_modules/
+dist/
+build/
+
+# Exported personal profile JSON backups (avoid accidentally committing personal applicant data)
+form-profile-*.json
+form-profiles-*.json
